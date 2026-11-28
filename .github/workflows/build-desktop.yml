@@ -31,6 +31,11 @@ jobs:
           cache: npm
           cache-dependency-path: apps/desktop/package.json
       - run: npm install
+      - name: Configure cloud endpoint
+        shell: bash
+        run: node -e "require('fs').writeFileSync('cloud-config.json', JSON.stringify({cloudUrl: process.env.CHROME_BROWSER_CLOUD_URL || ''}, null, 2))"
+        env:
+          CHROME_BROWSER_CLOUD_URL: ${{ secrets.CHROME_BROWSER_CLOUD_URL }}
       - name: Build installer
         run: npm run ${{ matrix.command }}
         env:
