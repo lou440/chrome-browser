@@ -1,0 +1,17 @@
+{
+  "name": "chrome-browser-pro-ios",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "add:ios": "cap add ios",
+    "sync": "cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.4",
+    "@capacitor/ios": "^7.4.4",
+    "typescript": "^5.9.3"
+  }
+}
