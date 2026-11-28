@@ -1,7 +1,9 @@
 const { app, BrowserWindow, shell, session } = require("electron");
 const path = require("node:path");
 
-let packagedCloudUrl;\ntry { packagedCloudUrl = require("./cloud-config.json").cloudUrl; } catch {}\nconst cloudUrl = process.env.CHROME_BROWSER_CLOUD_URL || packagedCloudUrl;
+let packagedCloudUrl;
+try { packagedCloudUrl = require("./cloud-config.json").cloudUrl; } catch {}
+const cloudUrl = process.env.CHROME_BROWSER_CLOUD_URL || packagedCloudUrl;
 
 if (!cloudUrl || !/^https:\/\//i.test(cloudUrl)) {
   app.whenReady().then(() => {
