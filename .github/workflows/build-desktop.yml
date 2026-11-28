@@ -1,0 +1,42 @@
+name: Build desktop clients
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            command: dist:win
+          - os: macos-latest
+            command: dist:mac
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package.json
+      - run: npm install
+      - name: Build installer
+        run: npm run ${{ matrix.command }}
+        env:
+          CHROME_BROWSER_CLOUD_URL: ${{ secrets.CHROME_BROWSER_CLOUD_URL }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome-browser-pro-${{ matrix.os }}
+          path: apps/desktop/dist/*
+          if-no-files-found: error
